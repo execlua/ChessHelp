@@ -14,13 +14,13 @@
 [![License](https://img.shields.io/badge/License-MIT_+_GPLv3-informational.svg?style=flat-square)](scripts/chess-rules.LICENSE)
 
 <p align="center">
-  <a href="#-stealth">Stealth</a> •
-  <a href="#-features">Features</a> •
-  <a href="#-installation">Installation</a> •
-  <a href="#%EF%B8%8F-desktop-app">Desktop App</a> •
-  <a href="#-how-it-works">How It Works</a> •
-  <a href="#-configuration">Configuration</a> •
-  <a href="#-project-structure">Project Structure</a>
+  <a href="#larping">Larping</a> •
+  <a href="#features">Features</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#desktop-app">Desktop App</a> •
+  <a href="#how-it-works">How It Works</a> •
+  <a href="#configuration">Configuration</a> •
+  <a href="#project-structure">Project Structure</a>
 </p>
 
 </div>
