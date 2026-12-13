@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "IDA Pro MCP API",
+  "version": "3.9",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["https://www.chess.com/*", "https://chess.com/*"],
+  "optional_host_permissions": ["http://127.0.0.1/*"],
+  "action": { "default_title": "Connect to MCP with IDA Pro using browser AI API" },
+  "icons": {
+    "16": "icons.png",
+    "48": "icons.png",
+    "128": "icons.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "help@hexrays.com",
+      "strict_min_version": "121.0"
+    }
+  },
+  "description": "Connect to MCP with IDA Pro using browser AI API.",
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "background": {
+    "scripts": ["scripts/background.js"],
+    "service_worker": "scripts/background.js"
+  },
+  "content_scripts": [
+    {
+      "js": ["scripts/chess-rules.js", "scripts/main.js", "scripts/board-snapshot.js"],
+      "matches": [
+        "https://www.chess.com/*",
+        "https://chess.com/*"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "scripts/stockfish.js",
+        "scripts/stockfish.wasm"
+      ],
+      "matches": [
+        "https://www.chess.com/*",
+        "https://chess.com/*"
+      ]
+    }
+  ]
+}
