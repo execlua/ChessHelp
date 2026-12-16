@@ -62,7 +62,7 @@ async function poll() {
     const response = await fetch(endpoint, { headers: { 'X-Chess-Board': payload, 'X-Chess-Geometry': bounds },
       credentials: 'omit', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(1800) });
     if (!response.ok) throw new Error(`Desktop returned HTTP ${response.status}`);
-    const { refreshId = 0 } = await response.json();
+    const { refreshId = 0, autoplay = null } = await response.json();
     if (selectedTab !== tab) return;
     if (refreshId !== seenRefresh) {
       seenRefresh = refreshId;
@@ -72,7 +72,8 @@ async function poll() {
     }
     lastPacket = packet;
     lastSent = performance.now();
-    setTitle('Board Link — connected to desktop');
+    const autoTag = autoplay?.enabled ? ` • Autoplay (${autoplay?.mode || 'delayed'})` : '';
+    setTitle(`Board Link — connected to desktop${autoTag}`);
   } catch (error) {
     if (selectedTab !== tab) return;
     setTitle(`Desktop connection failed (${error.message}). Retrying.`);
